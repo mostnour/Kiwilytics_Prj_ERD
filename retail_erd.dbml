@@ -1,0 +1,92 @@
+
+Table Categories {
+  category_id integer [primary key]
+  category_name varchar
+  description text
+  created_at timestamp
+}
+
+Table Customers {
+  customer_id integer [primary key]
+  customer_name varchar
+  contact_name varchar
+  address varchar
+  city varchar
+  country varchar
+  phone varchar
+  created_at timestamp
+}
+
+Table Employees {
+  employee_id integer [primary key]
+  first_name varchar
+  last_name varchar
+  title varchar
+  hire_date date
+  birth_date date
+  address varchar
+  city varchar
+  country varchar
+  phone varchar
+  reports_to integer
+  created_at timestamp
+}
+
+Table Shippers {
+  shipper_id integer [primary key]
+  shipper_name varchar
+  phone varchar
+  created_at timestamp
+}
+
+Table Suppliers {
+  supplier_id integer [primary key]
+  supplier_name varchar
+  contact_name varchar
+  address varchar
+  city varchar
+  country varchar
+  phone varchar
+  created_at timestamp
+}
+
+Table Products {
+  product_id integer [primary key]
+  product_name varchar
+  supplier_id integer [not null]
+  category_id integer [not null]
+  unit_price decimal
+  units_in_stock integer
+  created_at timestamp
+}
+
+Table Orders {
+  order_id integer [primary key]
+  customer_id integer [not null]
+  employee_id integer [not null]
+  shipper_id integer [not null]
+  order_date timestamp
+  required_date timestamp
+  shipped_date timestamp
+  freight decimal
+  created_at timestamp
+}
+
+Table Order_Details {
+  order_detail_id integer [primary key]
+  order_id integer [not null]
+  product_id integer [not null]
+  quantity integer
+  unit_price decimal
+  discount decimal
+  created_at timestamp
+}
+
+Ref: Products.category_id > Categories.category_id
+Ref: Products.supplier_id > Suppliers.supplier_id
+Ref: Orders.customer_id > Customers.customer_id
+Ref: Orders.employee_id > Employees.employee_id
+Ref: Orders.shipper_id > Shippers.shipper_id
+Ref: Order_Details.order_id > Orders.order_id
+Ref: Order_Details.product_id > Products.product_id
+Ref: Employees.reports_to > Employees.employee_id
